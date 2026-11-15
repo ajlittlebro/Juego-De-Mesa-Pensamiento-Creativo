@@ -1,5 +1,7 @@
 # Pensamiento Fimeño – Interactive Educational Board Game
 
+> **🔒 Security & privacy review (November 2026):** this repository was reviewed for security and data protection (GDPR). No personal data or credentials were found; documentation was added.
+
 **Live demo:** https://pensamiento-fimenio.netlify.app/
 
 A browser-based multiplayer board game created for the course *Pensamiento Creativo* (Creative Thinking) at FIME – Universidad Autónoma de Nuevo León (UANL). Players roll the dice, move their tokens across an illustrated map and answer questions; the first player to reach square 46 wins.
