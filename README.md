@@ -4,35 +4,38 @@
 
 **Live demo:** https://pensamiento-fimenio.netlify.app/
 
-A browser-based multiplayer board game created for the course *Pensamiento Creativo* (Creative Thinking) at FIME – Universidad Autónoma de Nuevo León (UANL). Players roll the dice, move their tokens across an illustrated map and answer questions; the first player to reach square 46 wins.
+A browser-based board game created as a team project for the course *Pensamiento Creativo* (Creative Thinking) at FIME – Universidad Autónoma de Nuevo León (UANL). Players roll the die, cross an illustrated map of the campus and answer questions. Whoever reaches square 46 first wins.
 
-Built as a single, dependency-free page with **HTML5, CSS3 and vanilla JavaScript (ES6+)**.
+It is a static page without a build step and without any dependencies: **HTML, CSS and JavaScript modules**.
 
 ## Features
-- **Local multiplayer** – setup dialog for player names, turn handling and a leaderboard
-- **Question system** – multiple-choice and open-answer questions with instant feedback
-- **Canvas rendering** – the board map (waves, mountains, trees, clouds, ships, compass) is drawn with the Canvas 2D API and redrawn on resize
-- **Animations** – dice roll, token movement, pulse/shake effects and a victory celebration (`canvas-confetti`)
-- **Sound effects** generated at runtime with the **Web Audio API** (no audio files)
-- **Persistent game state** via `localStorage`, so a reload does not lose the match
-- **Responsive layout** for desktop and mobile
+- **Alone against the bear** – one click starts a game against the computer; two to four people can also play on one device
+- **Rules** – a right answer is worth one point and one extra square; the last squares must not be overshot
+- **46 questions in five categories**, in German, English and Spanish; none is repeated until its category has been used up
+- **Map drawn as SVG** – on phones the view follows the token, and the whole map is one tap away
+- **Keyboard, screen reader and reduced motion** are supported
+- **Sound effects and music** generated with the Web Audio API, switched off until the player turns them on
+- **Saved game** in `localStorage`: a reload continues at the same question
+- **No requests to third parties**: fonts and drawings are part of this repository
 
 ## Run locally
-No build step is required – open `index.html` in a browser, or serve the folder:
+The page uses JavaScript modules, so it needs a web server:
 
 ```bash
 npx serve .
 ```
 
-## Tech stack
-| Area | Technology |
+## Structure
+| File | Content |
 | --- | --- |
-| Markup & styling | HTML5, CSS3 (custom properties, keyframe animations, media queries) |
-| Logic | Vanilla JavaScript (ES6+) |
-| Graphics | Canvas 2D API |
-| Audio | Web Audio API |
-| Effects | [canvas-confetti](https://github.com/catdad/canvas-confetti) (CDN) |
-| Fonts | Google Fonts (MedievalSharp, Cinzel) |
+| `js/rules.js` | Rules, turns, ranking and saved games, independent of the page |
+| `js/questions.js` | The 46 questions in three languages |
+| `js/texts.js` | All other texts in three languages |
+| `js/map.js` | Path, squares, campus and animals as SVG |
+| `js/sound.js` | Sound effects and music |
+| `js/main.js` | Display, input and the bear's turns |
+
+Fonts: [Alegreya](https://github.com/huertatipografica/Alegreya) and [Alegreya Sans](https://github.com/huertatipografica/Alegreya-Sans), SIL Open Font License 1.1.
 
 ## Author
 Alain Josué Tolentino Ibarra – [Portfolio](https://alain-tolentino-portfolio.vercel.app/en/) · [GitHub](https://github.com/ajlittlebro)
