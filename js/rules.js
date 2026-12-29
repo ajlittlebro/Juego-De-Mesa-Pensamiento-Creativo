@@ -126,14 +126,17 @@ export function restore(text, questions) {
       whole(p.streak, 999) &&
       p.skills !== null &&
       typeof p.skills === 'object' &&
+      !Array.isArray(p.skills) &&
       Object.entries(p.skills).every(([c, v]) => CATEGORIES.includes(c) && Array.isArray(v) && v.length === 2 && v.every((n) => whole(n, 999))),
   );
   if (!fine) return null;
+  const kinds = game.players.map((p) => p.kind).join();
+  if (kinds !== 'you,bear' && !game.players.every((p) => p.kind === 'named')) return null;
   if (game.phase === 'question') {
     const question = questions.find((q) => q.id === game.question?.id);
     const order = game.question?.order;
     if (!question || question.category !== categoryAt(game.players[game.turn].square)) return null;
-    if (!Array.isArray(order) || [...order].sort().join() !== Array.from({ length: question.options ?? 0 }, (_, i) => i).join()) return null;
+    if (!Array.isArray(order) || !order.every(Number.isInteger) || [...order].sort().join() !== Array.from({ length: question.options ?? 0 }, (_, i) => i).join()) return null;
     game.question.category = question.category;
   } else game.question = null;
   game.winner = null;

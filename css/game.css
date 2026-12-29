@@ -103,7 +103,6 @@ h2:focus, .panel:focus { outline: none; }
 .news.good, .news.bad { margin-top: 0.85rem; }
 .news.good > p:first-child { color: var(--good); font-weight: 700; }
 .news.bad > p:first-child { color: var(--bad); font-weight: 700; }
-.streak { font-weight: 700; }
 
 .category { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.5rem; margin-bottom: 0.35rem; }
 .category > span:last-child { color: var(--ink-soft); }

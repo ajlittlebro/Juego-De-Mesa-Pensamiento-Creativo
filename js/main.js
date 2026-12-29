@@ -65,7 +65,12 @@ const say = ([key, player, ...values]) => (player === null ? t[key] : t[key](gam
 
 function tell(...entry) {
   lines.push(entry);
-  $('status').textContent = lines.map(say).join(' ');
+  announce();
+}
+
+/** For screen readers: what is shown as news, and more if there is any. */
+function announce(...more) {
+  $('status').textContent = [...lines.map(say), ...more.filter(Boolean)].join(' ');
 }
 
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
@@ -78,15 +83,16 @@ let camera = null;
 let target = null;
 let frame = 0;
 
-const isNear = () => $('map').clientWidth < 620 && !whole && shown.length > 0;
+const isNear = () => $('map').clientWidth < 480 && !whole && shown.length > 0;
 
 function aim() {
   const { clientWidth: width, clientHeight: height } = $('map');
   if (!width || !height) return;
-  const small = width < 620;
+  const small = width < 480;
   $('view').hidden = !small || !shown.length;
   $('view').textContent = whole ? t.map.near : t.map.whole;
-  $('map').classList.toggle('far', small && !isNear());
+  // Where the whole map is small, the squares only show their number.
+  $('map').classList.toggle('far', !isNear() && Math.min(width / WORLD.width, height / WORLD.height) < 0.6);
   $('map').classList.toggle('whole', small && whole && shown.length > 0);
   if (!isNear()) {
     target = [10, 14, WORLD.width - 20, WORLD.height - 28];
@@ -141,9 +147,9 @@ function clearTokens() {
 }
 
 async function walk(player, to, mine) {
-  view.follow = to;
   while (shown[player] !== to) {
     shown[player] = calm.matches ? to : shown[player] + 1;
+    view.follow = shown[player];
     placeTokens();
     play('step');
     await pause(calm.matches ? 0 : 190);
@@ -201,16 +207,18 @@ async function takeTurn() {
   if (kind !== 'bear') lines = [];
   const event = roll(game, spots, QUESTIONS);
   save();
-  show({ name: 'busy', mover: player, die: spots, rolling: true, follow: event.from }, true);
+  show({ name: 'busy', mover: player, face: 1 + Math.floor(Math.random() * 6), rolling: true, follow: event.from }, true);
   play('die');
   if (!calm.matches) {
     for (let i = 0; i < 6; i++) {
-      panel.querySelector('.die-place').innerHTML = die(1 + Math.floor(Math.random() * 6));
+      view.face = 1 + Math.floor(Math.random() * 6);
+      panel.querySelector('.die-place').innerHTML = die(view.face);
       await pause(75);
       if (mine !== round) return;
     }
   }
   view.rolling = false;
+  view.face = spots;
   if (event.type === 'stay') tell('stay', player, spots, event.needed);
   else tell('moved', player, spots, event.to + 1);
   render();
@@ -234,7 +242,7 @@ async function takeTurn() {
 async function bearAnswers(mine) {
   const event = answer(game, Math.random() < BEAR_KNOWS);
   save();
-  if (view.name !== 'busy') show({ name: 'busy', mover: event.player, rolling: false }, true);
+  if (view.name !== 'busy') show({ name: 'busy', mover: event.player, rolling: false, follow: event.from }, true);
   tell(event.type, event.player, event.to + 1);
   render();
   if (!(await walk(event.player, event.to, mine))) return;
@@ -254,6 +262,7 @@ async function reply(right, chosen) {
   lines = [];
   view = { name: 'answered', mover: event.player, right, chosen, asked, order: view.order, event, follow: event.to };
   tell(event.type, event.player, event.to + 1);
+  announce(...remarks());
   render();
   panel.querySelector('.next').focus();
   play(right ? 'right' : 'wrong');
@@ -284,19 +293,21 @@ function toStart() {
   round++;
   lines = [];
   clearTokens();
-  show({ name: 'start' }, true);
-  renderScores();
+  show({ name: 'start' }, 'always');
 }
 
 // ---------------------------------------------------------------- panel
 
+/** The focus follows the game unless the player is using something outside the panel, such as the rules. */
 function show(next, focus = false) {
+  const active = document.activeElement;
+  const free = focus === 'always' || !active || active === document.body || panel.contains(active);
   view = next;
   if (view.name === 'question') view.order = game.question.order;
   render();
   renderScores();
   if (shown.length) placeTokens();
-  if (focus) (panel.querySelector('[data-focus]') ?? panel).focus();
+  if (focus && free) (panel.querySelector('[data-focus]') ?? panel).focus();
 }
 
 const button = (label, onclick, attributes = {}) => h('button', { type: 'button', onclick, ...attributes }, label);
@@ -333,7 +344,7 @@ const screens = {
   ],
 
   busy: () => [
-    h('div', { class: 'turn' }, h('h2', {}, t.turn(game.players[view.mover])), view.die ? h('span', { class: `die-place${view.rolling ? ' rolling' : ''}`, html: die(view.die) }) : null),
+    h('div', { class: 'turn' }, h('h2', {}, t.turn(game.players[view.mover])), view.face ? h('span', { class: `die-place${view.rolling ? ' rolling' : ''}`, html: die(view.face) }) : null),
     view.rolling && !lines.length ? h('p', { class: 'news' }, t.rolling) : news(),
   ],
 
@@ -359,8 +370,7 @@ const screens = {
       q.options ? h('ul', { class: 'options' }, view.order.map((i) => h('li', { class: i === 0 ? 'correct' : i === view.chosen ? 'mistaken' : '' }, options[i]))) : h('p', { class: 'given' }, view.chosen),
       h('div', { class: `news ${view.right ? 'good' : 'bad'}` },
         h('p', {}, say(lines[0])),
-        q.options ? !view.right && h('p', {}, t.solution(options[0])) : h('p', {}, view.right ? t.open.right : t.open.wrong),
-        view.event.streak >= 3 && h('p', { class: 'streak' }, t.streak(view.event.streak)),
+        remarks().map((remark) => h('p', {}, remark)),
       ),
       button(game.phase === 'over' ? t.toResult : t.next(current()), () => { lines = []; round++; shown = game.players.map((p) => p.square); game.phase === 'over' ? finish() : proceed(); }, { class: 'main next' }),
     ];
@@ -384,6 +394,15 @@ function again() {
   show({ name: 'roll' }, true);
 }
 
+/** What belongs to an answer besides its result. */
+function remarks() {
+  const { options, text } = view.asked;
+  return [
+    options ? !view.right && t.solution(text[language].options[0]) : view.right ? t.open.right : t.open.wrong,
+    view.event.streak >= 3 && t.streak(view.event.streak),
+  ].filter(Boolean);
+}
+
 const heading = (category) => h('p', { class: 'category' }, h('span', { class: 'symbol-place', html: symbol(category) }), h('b', {}, t.categories[category]), h('span', {}, t.skills[category]));
 
 function render() {
@@ -399,7 +418,7 @@ function renderScores() {
   $('scores').replaceChildren(...game.players.map((p, i) => h('li', { class: `${p.animal}${i === active ? ' active' : ''}` },
     h('span', { class: 'coin-place', html: faceIcon(p.animal) }),
     h('b', {}, t.names.short(p)),
-    h('span', { class: 'where' }, t.square(p.square + 1)),
+    h('span', { class: 'where' }, t.square(shown[i] + 1)),
     h('span', { class: 'points' }, h('b', {}, `${p.points}`), ` ${t.pointsOnly(p.points)}`))));
 }
 

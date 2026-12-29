@@ -5,7 +5,7 @@ const isYou = (p) => p.kind === 'you';
 
 const de = {
   title: 'Pensamiento Fimeño, ein Brettspiel gegen den Bären',
-  description: 'Ein Brettspiel im Browser: würfeln, Fragen beantworten und vor dem Bären über den Campus ans Ziel kommen. Allein oder zu viert.',
+  description: 'Ein Brettspiel im Browser: würfeln, Fragen beantworten und vor dem Bären über den Campus ans Ziel kommen. Allein oder mit bis zu vier Personen.',
   subtitle: 'Das Brettspiel über den Campus',
   language: 'Sprache',
   start: {
@@ -43,9 +43,9 @@ const de = {
     others: 'Andere Mitspieler',
   },
   map: { whole: 'Ganze Karte', near: 'Näher heran', label: 'Karte des Campus mit 46 Feldern' },
-  sound: 'Töne', music: 'Musik', rules: 'Regeln', restart: 'Neu beginnen', close: 'Schließen',
+  sound: 'Töne', music: 'Musik', rules: 'Regeln', restart: 'Zum Anfang', close: 'Schließen',
   rulesText: [
-    ['Ziel', 'Wer als Erstes auf Feld 46 ankommt, gewinnt. Für die letzten Felder darfst du nicht zu viel würfeln, sonst bleibst du stehen.'],
+    ['Ziel', 'Wer als Erstes auf Feld 46 ankommt, gewinnt. Würfelst du mehr, als bis dahin noch fehlt, bleibst du stehen und die nächste Figur ist dran.'],
     ['Fragen', 'Auf jedem farbigen Feld wartet eine Frage. Eine richtige Antwort bringt 1 Punkt und 1 Feld. Auf dem neuen Feld kommt keine weitere Frage. Bei einer falschen Antwort bleibst du stehen.'],
     ['Der Bär', 'Der Bär würfelt wie du. Er weiß im Schnitt 6 von 10 Antworten.'],
     ['Punkte', 'Bei der Rangliste zählt zuerst das Feld. Punkte entscheiden, wenn zwei auf demselben Feld stehen.'],
@@ -96,9 +96,9 @@ const en = {
     others: 'Change players',
   },
   map: { whole: 'Whole map', near: 'Closer', label: 'Map of the campus with 46 squares' },
-  sound: 'Sounds', music: 'Music', rules: 'Rules', restart: 'Start over', close: 'Close',
+  sound: 'Sounds', music: 'Music', rules: 'Rules', restart: 'Back to start', close: 'Close',
   rulesText: [
-    ['Goal', 'Whoever reaches square 46 first wins. On the last squares you must not roll too much, or you stay where you are.'],
+    ['Goal', 'Whoever reaches square 46 first wins. If you roll more than you still need, you stay where you are and the next player goes.'],
     ['Questions', 'There is a question on every coloured square. A right answer is worth 1 point and 1 square. The new square asks no further question. After a wrong answer you stay where you are.'],
     ['The bear', 'The bear rolls the die just as you do. On average it knows 6 out of 10 answers.'],
     ['Points', 'The ranking goes by square first. Points decide when two players are on the same square.'],
@@ -149,9 +149,9 @@ const es = {
     others: 'Cambiar jugadores',
   },
   map: { whole: 'Mapa completo', near: 'Acercar', label: 'Mapa del campus con 46 casillas' },
-  sound: 'Sonidos', music: 'Música', rules: 'Reglas', restart: 'Empezar de nuevo', close: 'Cerrar',
+  sound: 'Sonidos', music: 'Música', rules: 'Reglas', restart: 'Ir al inicio', close: 'Cerrar',
   rulesText: [
-    ['Objetivo', 'Gana quien llegue primero a la casilla 46. En las últimas casillas no puedes pasarte con el dado: si te pasas, te quedas donde estás.'],
+    ['Objetivo', 'Gana quien llegue primero a la casilla 46. Si sacas más de lo que te falta, te quedas donde estás y pasa el turno.'],
     ['Preguntas', 'En cada casilla de color hay una pregunta. Un acierto vale 1 punto y 1 casilla. La casilla nueva no trae otra pregunta. Si fallas, te quedas donde estás.'],
     ['El oso', 'El oso tira el dado igual que tú. De media sabe 6 de cada 10 respuestas.'],
     ['Puntos', 'En la clasificación cuenta primero la casilla. Los puntos deciden cuando dos personas están en la misma.'],

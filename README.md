@@ -13,7 +13,7 @@ It is a static page without a build step and without any dependencies: **HTML, C
 - **Rules** – a right answer is worth one point and one extra square; the last squares must not be overshot
 - **46 questions in five categories**, in German, English and Spanish; none is repeated until its category has been used up
 - **Map drawn as SVG** – on phones the view follows the token, and the whole map is one tap away
-- **Keyboard, screen reader and reduced motion** are supported
+- **Playable with the keyboard alone**, with announcements for screen readers and without animation where reduced motion is set
 - **Sound effects and music** generated with the Web Audio API, switched off until the player turns them on
 - **Saved game** in `localStorage`: a reload continues at the same question
 - **No requests to third parties**: fonts and drawings are part of this repository

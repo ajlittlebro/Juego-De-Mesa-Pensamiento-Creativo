@@ -206,7 +206,7 @@ export const QUESTIONS = list.map(([id, category, es, de, en]) => ({
 const plain = (text) => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss');
 
 // Short colour words only count with their usual endings, so that "Fred" or "reden" is not a colour.
-const SHORT = /^(reds?|(rot|roja?|azul|rosa|gris|grau|grey|gray|blau|pink|lila|grun|blue|gelb|gold|weiss|verde|plata|negr[oa])(e|er|es|en|em|s)?)$/;
+const SHORT = /^(reds?|(rot|roj[oa]|oro|celeste|turquesa|azul|rosa|gris|grau|grey|gray|blau|pink|lila|grun|blue|gelb|gold|weiss|verde|plata|negr[oa])(e|er|es|en|em|s)?)$/;
 const LONG = ['yellow', 'black', 'white', 'green', 'purple', 'orange', 'silver', 'golden', 'violet', 'indigo', 'brown', 'braun', 'schwarz', 'silber', 'turquoise', 'crimson', 'scarlet', 'amarill', 'blanc', 'naranja', 'morad', 'dorad', 'platead', 'marron', 'goldfinger', 'goldeneye', 'blaue', 'weisse', 'purpur', 'turkis'];
 
 /** The open question: the game can only tell whether a colour occurs, not whether the song exists. */
